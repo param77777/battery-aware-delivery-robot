@@ -1,0 +1,11 @@
+One real transition gives the robot new experience. Dyna then reuses its learned model for twenty additional Q updates. These backups do not move the robot.
+---
+This is an actual trace from our ST Dyna controller, using seed forty two. At real step six, the robot moves left, from cell five four to cell four four. The reward is minus one. The real transition updates Q and the model.
+---
+The model now contains five remembered state action pairs. The code draws twenty pair indices with replacement, so the same pair can appear more than once. For each pair, a next outcome is sampled using its recorded transition counts.
+---
+Here is the first sampled backup. State four sixty two, action left, leads to state four forty two. The recorded mean reward is minus one. The target is sixty point nine three one five. With alpha zero point one, Q changes from forty seven point seven five six five to forty nine point zero seven four zero.
+---
+Now watch all twenty backups in their actual recorded order. The highlighted model row identifies the sampled pair. Each update uses the latest Q table, including earlier backups in this batch. Repeated pairs are expected. The robot remains in the same cell throughout. These are twenty computational learning updates, not twenty real movements or twenty new training episodes.
+---
+The planning counter has increased by exactly twenty. Only after the batch finishes can the robot choose its next real action. Sample more means more computation, not more sensor readings. The trace was checked against an uninstrumented run: actions and Q values were identical.

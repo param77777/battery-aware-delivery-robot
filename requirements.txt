@@ -1,0 +1,14 @@
+# Core scientific stack (tabular RL only: no deep-learning libraries).
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pillow>=10.0        # GIF/PNG writing for the rollout animations
+PyYAML>=6.0
+tqdm>=4.66
+scikit-learn>=1.3   # imitation baseline only (CO1)
+pytest>=7.4
+
+# Optional 3D video rendering used by the saved-demo renderer.
+pybullet
+imageio-ffmpeg
